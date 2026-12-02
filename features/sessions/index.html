@@ -145,6 +145,115 @@
     table{font-size:14px;}
   }
 </style>
+<style id="psr-theme">
+/* Pulsar site theme layer — nebula background, glass tiles, intro ring */
+html{background:#09090f;scroll-behavior:smooth;}
+body{background:transparent!important;}
+::selection{background:rgba(153,69,255,.45);color:#fff;}
+*{scrollbar-width:thin;scrollbar-color:rgba(153,69,255,.45) transparent;}
+
+.psr-neb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:
+   radial-gradient(60% 45% at 80% 6%,rgba(153,69,255,.24),transparent 70%),
+   radial-gradient(55% 40% at 8% 28%,rgba(88,60,200,.20),transparent 70%),
+   radial-gradient(75% 50% at 72% 88%,rgba(24,44,120,.30),transparent 70%),
+   radial-gradient(40% 30% at 18% 96%,rgba(0,229,195,.08),transparent 70%),
+   #09090f;}
+.psr-neb::before,.psr-neb::after{content:"";position:absolute;inset:-20%;will-change:transform;}
+.psr-neb::before{background:
+   radial-gradient(35% 28% at 30% 20%,rgba(153,69,255,.14),transparent 70%),
+   radial-gradient(30% 25% at 85% 55%,rgba(110,70,230,.12),transparent 70%);
+  animation:psrDrift 38s ease-in-out infinite alternate;}
+.psr-neb::after{background:
+   radial-gradient(32% 26% at 60% 75%,rgba(30,60,160,.16),transparent 70%),
+   radial-gradient(25% 20% at 10% 60%,rgba(0,229,195,.05),transparent 70%);
+  animation:psrDrift 52s ease-in-out infinite alternate-reverse;}
+@keyframes psrDrift{from{transform:translate3d(-3%,-2%,0) scale(1);}to{transform:translate3d(3%,2%,0) scale(1.08);}}
+
+/* Glass tiles */
+.game-card,.link-card,.acc-item,.cl-card,.stat,.wiki-card,.wiki-nav,.contact,.faq-filter-btn,
+.wpc .card,.wpc .toc,.wpc .ibox,.wpc .table-scroll,.hero-stat,.element,.reward-box,.tips,.milestones,.step{
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018))!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.28);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
+.link-card:hover,.cl-card:hover,.wiki-card:hover,.acc-item:hover,.faq-filter-btn:hover{
+  border-color:rgba(153,69,255,.45)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 12px 34px rgba(153,69,255,.16);}
+.element{border-color:rgba(255,255,255,.08)!important;}
+nav{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;}
+.hero-stat{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+
+/* Intro ring (same ticks as the app's timer gauge) */
+#psr-intro{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(60% 45% at 78% 10%,rgba(153,69,255,.28),transparent 70%),
+            radial-gradient(70% 50% at 30% 90%,rgba(24,44,120,.35),transparent 70%),#09090f;
+  transition:opacity .7s ease .35s;}
+#psr-intro.out{opacity:0;pointer-events:none;}
+.psr-ring{position:relative;width:min(74vw,300px);height:min(74vw,300px);--r:calc(min(74vw,300px)*.43);}
+.psr-disk{position:absolute;inset:7%;border-radius:50%;background:rgba(0,0,0,.5);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s ease;}
+.psr-t{position:absolute;left:50%;top:50%;width:12px;height:4px;margin:-2px 0 0 -6px;border-radius:2px;
+  background:rgba(153,69,255,.28);transform:rotate(var(--a)) translateX(var(--r));
+  transition:background .18s ease,box-shadow .18s ease,transform .85s cubic-bezier(.15,.75,.2,1),opacity .85s ease;}
+.psr-t.on{background:#00e5c3;box-shadow:0 0 8px rgba(0,229,195,.7);}
+.psr-logo{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;margin:0;transform:translate(-50%,-50%);
+  border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 40px rgba(153,69,255,.45);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s ease;}
+.psr-logo img{width:84%;height:84%;object-fit:contain;display:block;}
+.psr-flash{position:absolute;left:50%;top:50%;width:86%;aspect-ratio:1;border-radius:50%;margin:0;transform:translate(-50%,-50%) scale(.6);
+  border:2px solid #00e5c3;opacity:0;box-shadow:0 0 30px rgba(0,229,195,.5);}
+#psr-intro.burst .psr-t{transform:rotate(var(--a)) translateX(calc(var(--r)*4.2)) scaleX(2.4);opacity:0;background:#00e5c3;}
+#psr-intro.burst .psr-disk{transform:scale(2.2);opacity:0;}
+#psr-intro.burst .psr-logo{transform:translate(-50%,-50%) scale(1.5);opacity:0;}
+#psr-intro.burst .psr-flash{animation:psrFlash .9s ease-out forwards;}
+@keyframes psrFlash{0%{opacity:.9;transform:translate(-50%,-50%) scale(.6);}100%{opacity:0;transform:translate(-50%,-50%) scale(3.2);}}
+@media (prefers-reduced-motion:reduce){.psr-neb::before,.psr-neb::after{animation:none;}#psr-intro{display:none;}}
+</style>
+<script id="psr-theme-js">
+(function(){
+  var root=document.documentElement;
+  // Nebula background (added as soon as body exists)
+  function addNebula(){
+    if(document.querySelector('.psr-neb'))return;
+    var n=document.createElement('div');n.className='psr-neb';n.setAttribute('aria-hidden','true');
+    document.body.insertBefore(n,document.body.firstChild);
+  }
+  if(document.body)addNebula();else document.addEventListener('DOMContentLoaded',addNebula);
+
+  // Intro: ring of ticks fills in ion, then bursts
+  var seen=false;try{seen=sessionStorage.getItem('psrIntro')==='1';}catch(e){}
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(seen||reduce)return;
+  var N=48,el=document.createElement('div');el.id='psr-intro';
+  var h='<div class="psr-ring"><div class="psr-disk"></div>';
+  for(var i=0;i<N;i++){h+='<i class="psr-t" style="--a:'+(i*360/N-90)+'deg"></i>';}
+  h+='<div class="psr-flash"></div><div class="psr-logo"><img src="/pulsar-logo.png" alt="" onerror="this.style.display=\'none\'"></div></div>';
+  el.innerHTML=h;root.appendChild(el);
+  var prevOverflow=root.style.overflow;root.style.overflow='hidden';
+  var ticks=el.querySelectorAll('.psr-t'),start=null,FILL=1500,done=false;
+  function finish(){
+    if(done)return;done=true;
+    try{sessionStorage.setItem('psrIntro','1');}catch(e){}
+    root.style.overflow=prevOverflow;
+    if(el.parentNode)el.parentNode.removeChild(el);
+  }
+  function step(t){
+    if(start===null)start=t;
+    var p=Math.min(1,(t-start)/FILL),c=Math.floor(p*N);
+    for(var i=0;i<N;i++){if(i<c)ticks[i].classList.add('on');}
+    if(p<1){requestAnimationFrame(step);return;}
+    for(var j=0;j<N;j++)ticks[j].classList.add('on');
+    setTimeout(function(){
+      el.classList.add('burst');
+      setTimeout(function(){el.classList.add('out');},250);
+      setTimeout(finish,1300);
+    },180);
+  }
+  requestAnimationFrame(step);
+  setTimeout(finish,5000); // safety
+})();
+</script>
 </head>
 <body>
 <div class="stars" id="stars"></div>
@@ -239,6 +348,13 @@
               <div class="element-desc">+1% rate for every friend who becomes active within 48h of signing up with your code. No cap, no expiry.</div>
             </div>
           </div>
+          <div class="element" style="background:rgba(255,154,60,0.04);border-color:rgba(255,154,60,0.25);">
+            <div class="element-icon" style="background:rgba(255,154,60,0.1);">🔥</div>
+            <div>
+              <div class="element-title" style="color:#ff9a3c;">Session streak</div>
+              <div class="element-desc">Start a new session within 12h of the previous one to extend your streak. Bonus: +1% at 6 sessions, +2% at 14, +3% at 28, +5% at 60.</div>
+            </div>
+          </div>
           <div class="element" style="background:rgba(247,207,49,0.04);border-color:rgba(247,207,49,0.2);">
             <div class="element-icon" style="background:rgba(247,207,49,0.1);">♦</div>
             <div>
@@ -257,7 +373,7 @@
 
         <!-- Reward -->
         <div class="reward-box">
-          <div class="reward-val">Earned = Base × (1 + Referral + Event_Bonus) × (1 − Event_Malus) × Hours</div>
+          <div class="reward-val">Earned = Base × (1 + Referral + Streak + Event_Bonus) × (1 − Event_Malus) × Hours</div>
           <div class="reward-info">
             <h3>Calculated server-side, credited automatically</h3>
             <p>Your session's earnings are computed exclusively by Firebase Cloud Functions and added to your balance the moment the 12 hours are up — nothing to claim manually.</p>
@@ -270,7 +386,7 @@
           <ul class="tip-list">
             <li>Start a new session as soon as the previous one ends to avoid downtime between collections.</li>
             <li>Refer active friends before launching a session to lock in the +1% bonus for the full 12 hours.</li>
-            <li>Watch the boost ad right after starting — it stacks on top of your referral and VIP bonuses.</li>
+            <li>Chain sessions within 12h of each other to build your streak — up to +5% at 60 sessions. The bonus is locked in when a session starts.</li>
             <li>Check the milestone table below — the earlier you join, the higher your base rate.</li>
           </ul>
         </div>
@@ -393,16 +509,18 @@ const T = {
   el1Desc: FR ? "Fix\u00e9 par le palier actuel du nombre d\u0027utilisateurs. Il baisse au fur et \u00e0 mesure que Pulsar grandit \u2014 les premiers adoptants gagnent plus." : "Set by the current milestone tier. It drops as more users join Pulsar globally, so early adopters earn more.",
   el2Title: FR ? "Bonus de parrainage" : "Referral bonus",
   el2Desc: FR ? "+1% de taux pour chaque ami actif dans les 48h apr\u00e8s inscription avec ton code. Sans plafond, sans expiration." : "+1% rate for every friend who becomes active within 48h of signing up with your code. No cap, no expiry.",
-  el3Title: FR ? "Pass VIP" : "VIP pass",
-  el3Desc: FR ? "Plus de bonus de taux permanent. Le VIP supprime la pub de lancement, rend les r\u00e9parations de station moins ch\u00e8res et r\u00e9duit l\u0027attente entre les mini-jeux." : "No permanent rate bonus anymore. VIP skips the session-launch ad, makes station repairs cheaper and shortens waits between mini-games.",
-  el4Title: FR ? "\u00c9v\u00e9nements al\u00e9atoires" : "Random events",
-  el4Desc: FR ? "Un \u00e9v\u00e9nement au maximum par session : Pulsar puissant (+5%) ou station endommag\u00e9e (\u221225% jusqu\u0027\u00e0 r\u00e9paration)." : "One event at most per session: powerful Pulsar (+5%) or damaged station (\u221225% until repaired).",
+  el3Title: FR ? "S\u00e9rie de collectes" : "Session streak",
+  el3Desc: FR ? "Relance une collecte dans les 12h suivant la pr\u00e9c\u00e9dente pour prolonger ta s\u00e9rie. Bonus : +1% \u00e0 6 collectes, +2% \u00e0 14, +3% \u00e0 28, +5% \u00e0 60." : "Start a new session within 12h of the previous one to extend your streak. Bonus: +1% at 6 sessions, +2% at 14, +3% at 28, +5% at 60.",
+  el4Title: FR ? "Pass VIP" : "VIP pass",
+  el5Title: FR ? "Événements aléatoires" : "Random events",
+  el5Desc: FR ? "Un \u00e9v\u00e9nement au maximum par session : Pulsar puissant (+5%) ou station endommag\u00e9e (\u221225% jusqu\u0027\u00e0 r\u00e9paration)." : "One event at most per session: powerful Pulsar (+5%) or damaged station (\u221225% until repaired).",
+  el4Desc: FR ? "Plus de bonus de taux permanent. Le VIP supprime la pub de lancement, rend les r\u00e9parations de station moins ch\u00e8res et r\u00e9duit l\u0027attente entre les mini-jeux." : "No permanent rate bonus anymore. VIP skips the session-launch ad, makes station repairs cheaper and shortens waits between mini-games.",
   rewardTitle: FR ? "Calcul\u00e9 c\u00f4t\u00e9 serveur, cr\u00e9dit\u00e9 automatiquement" : "Calculated server-side, credited automatically",
   rewardDesc: FR ? "Les gains de ta session sont calcul\u00e9s exclusivement par les Cloud Functions Firebase et ajout\u00e9s \u00e0 ton solde d\u00e8s la fin des 12 heures \u2014 rien \u00e0 r\u00e9clamer manuellement." : "Your session's earnings are computed exclusively by Firebase Cloud Functions and added to your balance the moment the 12 hours are up \u2014 nothing to claim manually.",
   tipsTitle: FR ? "Astuces pour maximiser ton taux" : "Tips to maximize your rate",
   tip1: FR ? "Relance une session d\u00e8s que la pr\u00e9c\u00e9dente se termine pour \u00e9viter les temps morts." : "Start a new session as soon as the previous one ends to avoid downtime between collections.",
   tip2: FR ? "Parraine des amis actifs avant de lancer une session pour verrouiller le bonus +1% pendant 12h." : "Refer active friends before launching a session to lock in the +1% bonus for the full 12 hours.",
-  tip3: FR ? "Regarde la pub boost juste apr\u00e8s le d\u00e9marrage \u2014 elle se cumule avec le parrainage et le VIP." : "Watch the boost ad right after starting \u2014 it stacks on top of your referral and VIP bonuses.",
+  tip3: FR ? "Encha\u00eene tes collectes dans les 12h pour faire monter ta s\u00e9rie \u2014 jusqu\u0027\u00e0 +5% \u00e0 60 collectes. Le bonus est fix\u00e9 au lancement de la session." : "Chain sessions within 12h of each other to build your streak \u2014 up to +5% at 60 sessions. The bonus is locked in when a session starts.",
   tip4: FR ? "Consulte le tableau des paliers ci-dessous \u2014 plus tu rejoins t\u00f4t, plus ton taux de base est \u00e9lev\u00e9." : "Check the milestone table below \u2014 the earlier you join, the higher your base rate.",
   rmLabel: FR ? "Syst\u00e8me de paliers" : "Milestone system",
   moreTitle: FR ? "Ton taux de base d\u00e9pend du nombre d\u0027utilisateurs" : "Your base rate depends on total users",
@@ -451,9 +569,9 @@ if (FR) {
   stepDescs[0].textContent = T.step1Desc; stepDescs[1].textContent = T.step2Desc; stepDescs[2].textContent = T.step3Desc;
   document.getElementById('elem-title').textContent = T.elemTitle;
   const elTitles = document.querySelectorAll('.element-title');
-  elTitles[0].textContent = T.el1Title; elTitles[1].textContent = T.el2Title; elTitles[2].textContent = T.el3Title; elTitles[3].textContent = T.el4Title;
+  [T.el1Title,T.el2Title,T.el3Title,T.el4Title,T.el5Title].forEach(function(t,i){elTitles[i].textContent=t;});
   const elDescs = document.querySelectorAll('.element-desc');
-  elDescs[0].textContent = T.el1Desc; elDescs[1].textContent = T.el2Desc; elDescs[2].textContent = T.el3Desc; elDescs[3].textContent = T.el4Desc;
+  [T.el1Desc,T.el2Desc,T.el3Desc,T.el4Desc,T.el5Desc].forEach(function(t,i){elDescs[i].textContent=t;});
   document.querySelector('.reward-info h3').textContent = T.rewardTitle;
   document.querySelector('.reward-info p').textContent = T.rewardDesc;
   document.querySelector('.tips h3').textContent = T.tipsTitle;
