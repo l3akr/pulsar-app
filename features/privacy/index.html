@@ -155,6 +155,115 @@
     .acc-body{padding:20px;}
   }
 </style>
+<style id="psr-theme">
+/* Pulsar site theme layer — nebula background, glass tiles, intro ring */
+html{background:#09090f;scroll-behavior:smooth;}
+body{background:transparent!important;}
+::selection{background:rgba(153,69,255,.45);color:#fff;}
+*{scrollbar-width:thin;scrollbar-color:rgba(153,69,255,.45) transparent;}
+
+.psr-neb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:
+   radial-gradient(60% 45% at 80% 6%,rgba(153,69,255,.24),transparent 70%),
+   radial-gradient(55% 40% at 8% 28%,rgba(88,60,200,.20),transparent 70%),
+   radial-gradient(75% 50% at 72% 88%,rgba(24,44,120,.30),transparent 70%),
+   radial-gradient(40% 30% at 18% 96%,rgba(0,229,195,.08),transparent 70%),
+   #09090f;}
+.psr-neb::before,.psr-neb::after{content:"";position:absolute;inset:-20%;will-change:transform;}
+.psr-neb::before{background:
+   radial-gradient(35% 28% at 30% 20%,rgba(153,69,255,.14),transparent 70%),
+   radial-gradient(30% 25% at 85% 55%,rgba(110,70,230,.12),transparent 70%);
+  animation:psrDrift 38s ease-in-out infinite alternate;}
+.psr-neb::after{background:
+   radial-gradient(32% 26% at 60% 75%,rgba(30,60,160,.16),transparent 70%),
+   radial-gradient(25% 20% at 10% 60%,rgba(0,229,195,.05),transparent 70%);
+  animation:psrDrift 52s ease-in-out infinite alternate-reverse;}
+@keyframes psrDrift{from{transform:translate3d(-3%,-2%,0) scale(1);}to{transform:translate3d(3%,2%,0) scale(1.08);}}
+
+/* Glass tiles */
+.game-card,.link-card,.acc-item,.cl-card,.stat,.wiki-card,.wiki-nav,.contact,.faq-filter-btn,
+.wpc .card,.wpc .toc,.wpc .ibox,.wpc .table-scroll,.hero-stat,.element,.reward-box,.tips,.milestones,.step{
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018))!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.28);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
+.link-card:hover,.cl-card:hover,.wiki-card:hover,.acc-item:hover,.faq-filter-btn:hover{
+  border-color:rgba(153,69,255,.45)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 12px 34px rgba(153,69,255,.16);}
+.element{border-color:rgba(255,255,255,.08)!important;}
+nav{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;}
+.hero-stat{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+
+/* Intro ring (same ticks as the app's timer gauge) */
+#psr-intro{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(60% 45% at 78% 10%,rgba(153,69,255,.28),transparent 70%),
+            radial-gradient(70% 50% at 30% 90%,rgba(24,44,120,.35),transparent 70%),#09090f;
+  transition:opacity .7s ease .35s;}
+#psr-intro.out{opacity:0;pointer-events:none;}
+.psr-ring{position:relative;width:min(74vw,300px);height:min(74vw,300px);--r:calc(min(74vw,300px)*.43);}
+.psr-disk{position:absolute;inset:7%;border-radius:50%;background:rgba(0,0,0,.5);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s ease;}
+.psr-t{position:absolute;left:50%;top:50%;width:12px;height:4px;margin:-2px 0 0 -6px;border-radius:2px;
+  background:rgba(153,69,255,.28);transform:rotate(var(--a)) translateX(var(--r));
+  transition:background .18s ease,box-shadow .18s ease,transform .85s cubic-bezier(.15,.75,.2,1),opacity .85s ease;}
+.psr-t.on{background:#00e5c3;box-shadow:0 0 8px rgba(0,229,195,.7);}
+.psr-logo{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;margin:0;transform:translate(-50%,-50%);
+  border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 40px rgba(153,69,255,.45);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s ease;}
+.psr-logo img{width:84%;height:84%;object-fit:contain;display:block;}
+.psr-flash{position:absolute;left:50%;top:50%;width:86%;aspect-ratio:1;border-radius:50%;margin:0;transform:translate(-50%,-50%) scale(.6);
+  border:2px solid #00e5c3;opacity:0;box-shadow:0 0 30px rgba(0,229,195,.5);}
+#psr-intro.burst .psr-t{transform:rotate(var(--a)) translateX(calc(var(--r)*4.2)) scaleX(2.4);opacity:0;background:#00e5c3;}
+#psr-intro.burst .psr-disk{transform:scale(2.2);opacity:0;}
+#psr-intro.burst .psr-logo{transform:translate(-50%,-50%) scale(1.5);opacity:0;}
+#psr-intro.burst .psr-flash{animation:psrFlash .9s ease-out forwards;}
+@keyframes psrFlash{0%{opacity:.9;transform:translate(-50%,-50%) scale(.6);}100%{opacity:0;transform:translate(-50%,-50%) scale(3.2);}}
+@media (prefers-reduced-motion:reduce){.psr-neb::before,.psr-neb::after{animation:none;}#psr-intro{display:none;}}
+</style>
+<script id="psr-theme-js">
+(function(){
+  var root=document.documentElement;
+  // Nebula background (added as soon as body exists)
+  function addNebula(){
+    if(document.querySelector('.psr-neb'))return;
+    var n=document.createElement('div');n.className='psr-neb';n.setAttribute('aria-hidden','true');
+    document.body.insertBefore(n,document.body.firstChild);
+  }
+  if(document.body)addNebula();else document.addEventListener('DOMContentLoaded',addNebula);
+
+  // Intro: ring of ticks fills in ion, then bursts
+  var seen=false;try{seen=sessionStorage.getItem('psrIntro')==='1';}catch(e){}
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(seen||reduce)return;
+  var N=48,el=document.createElement('div');el.id='psr-intro';
+  var h='<div class="psr-ring"><div class="psr-disk"></div>';
+  for(var i=0;i<N;i++){h+='<i class="psr-t" style="--a:'+(i*360/N-90)+'deg"></i>';}
+  h+='<div class="psr-flash"></div><div class="psr-logo"><img src="/pulsar-logo.png" alt="" onerror="this.style.display=\'none\'"></div></div>';
+  el.innerHTML=h;root.appendChild(el);
+  var prevOverflow=root.style.overflow;root.style.overflow='hidden';
+  var ticks=el.querySelectorAll('.psr-t'),start=null,FILL=1500,done=false;
+  function finish(){
+    if(done)return;done=true;
+    try{sessionStorage.setItem('psrIntro','1');}catch(e){}
+    root.style.overflow=prevOverflow;
+    if(el.parentNode)el.parentNode.removeChild(el);
+  }
+  function step(t){
+    if(start===null)start=t;
+    var p=Math.min(1,(t-start)/FILL),c=Math.floor(p*N);
+    for(var i=0;i<N;i++){if(i<c)ticks[i].classList.add('on');}
+    if(p<1){requestAnimationFrame(step);return;}
+    for(var j=0;j<N;j++)ticks[j].classList.add('on');
+    setTimeout(function(){
+      el.classList.add('burst');
+      setTimeout(function(){el.classList.add('out');},250);
+      setTimeout(finish,1300);
+    },180);
+  }
+  requestAnimationFrame(step);
+  setTimeout(finish,5000); // safety
+})();
+</script>
 </head>
 <body>
 <div class="stars" id="stars"></div>
@@ -509,5 +618,8 @@ if (FR) {
 }
 </script>
 
+<script>
+(function(){var items=document.querySelectorAll('details');items.forEach(function(it){it.addEventListener('toggle',function(){if(it.open){items.forEach(function(o){if(o!==it)o.open=false;});}});});})();
+</script>
 </body>
 </html>
