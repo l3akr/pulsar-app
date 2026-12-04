@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="EVICt9A1UcUioZi3C_gRhvcUnY8bRk7mDEge3Q3YzXw" />
@@ -7,10 +7,23 @@
 <link rel="apple-touch-icon" href="pulsar-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pulsar: Space Rewards — Collect $PSR · No KYC · Solana</title>
-<meta name="description" content="Pulsar: Space Rewards is a privacy-first mobile crypto app. Collect $PSR tokens daily with no KYC, no email, no data collected. Open beta on Android — Solana blockchain.">
+<meta name="description" content="Pulsar: Space Rewards is a free Android app to collect $PSR tokens on Solana. No email, no KYC, no data collected. Download it on Google Play.">
 <meta name="keywords" content="Pulsar, PSR, PSR token, pulsar miner, pulsar space rewards, collect crypto, mobile mining, Solana, space rewards, crypto app, no kyc crypto, anonymous crypto app, pulsar psr solana">
 <meta name="author" content="Pulsar">
 <link rel="canonical" href="https://pulsarminer.space">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pulsar: Space Rewards">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Pulsar: Space Rewards — Collect $PSR · No KYC · Solana">
+<meta property="og:description" content="Pulsar: Space Rewards is a free Android app to collect $PSR tokens on Solana. No email, no KYC, no data collected. Download it on Google Play.">
+<meta property="og:image" content="https://pulsarminer.space/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulsar: Space Rewards logo on a nebula background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pulsar: Space Rewards — Collect $PSR · No KYC · Solana">
+<meta name="twitter:description" content="Pulsar: Space Rewards is a free Android app to collect $PSR tokens on Solana. No email, no KYC, no data collected. Download it on Google Play.">
+<meta name="twitter:image" content="https://pulsarminer.space/og-image.png">
 <link rel="alternate" hreflang="fr" href="https://pulsarminer.space">
 <link rel="alternate" hreflang="en" href="https://pulsarminer.space">
 <link rel="alternate" hreflang="es" href="https://pulsarminer.space">
@@ -19,16 +32,8 @@
 <link rel="alternate" hreflang="ru" href="https://pulsarminer.space">
 <link rel="alternate" hreflang="hi" href="https://pulsarminer.space">
 <link rel="alternate" hreflang="x-default" href="https://pulsarminer.space">
-<meta property="og:type" content="website">
 <meta property="og:url" content="https://pulsarminer.space">
-<meta property="og:title" content="Pulsar: Space Rewards — Collect $PSR · No KYC · Solana">
-<meta property="og:description" content="Collect $PSR tokens every day. No email, no KYC, no data collected. Open beta on Android.">
-<meta property="og:image" content="https://pulsarminer.space/pulsar-logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Pulsar: Space Rewards — Collect $PSR · No KYC · Solana">
-<meta name="twitter:description" content="Collect $PSR tokens every day. No email, no KYC. Available on Google Play.">
-<meta name="twitter:image" content="https://pulsarminer.space/pulsar-logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Pulsar: Space Rewards","description":"Privacy-first mobile app to collect $PSR tokens daily.","url":"https://pulsarminer.space","applicationCategory":"FinanceApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"installUrl":"https://play.google.com/store/apps/details?id=com.pulsar.mine","image":"https://pulsarminer.space/pulsar-logo.png","inLanguage":["fr","en","es","pt","de","ru","hi"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://pulsarminer.space/#app","name":"Pulsar: Space Rewards","description":"Free Android app to collect $PSR tokens on Solana with 12-hour sessions. No email, no KYC, no personal data collected.","url":"https://pulsarminer.space/","applicationCategory":"FinanceApplication","operatingSystem":"Android","softwareVersion":"1.2.3","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"installUrl":"https://play.google.com/store/apps/details?id=com.pulsar.mine","downloadUrl":"https://play.google.com/store/apps/details?id=com.pulsar.mine","image":"https://pulsarminer.space/og-image.png","featureList":["12-hour collection sessions","Daily session streak bonus","Referral program","Random events","One-time VIP pass","DriftScan mini-game","Top 50 leaderboard","No email, no KYC"],"inLanguage":["fr","en","es","pt","de","ru","hi"]},{"@type":"WebSite","@id":"https://pulsarminer.space/#site","name":"Pulsar: Space Rewards","url":"https://pulsarminer.space/","inLanguage":["en","fr"]}]}</script>
 <style>
 :root{
   --void:#09090f;--surface:#12121e;--surface2:#181828;--border:#1e1e32;
@@ -539,7 +544,7 @@ setTimeout(reveal,600);
 
 // ── i18n ──────────────────────────────────────────────
 var langs=(navigator.languages||[navigator.language||'en']);
-var FR=langs.some(function(l){return l.toLowerCase().indexOf('fr')===0;});
+var FR=langs.some(function(l){return l.toLowerCase().indexOf('fr')===0;});document.documentElement.lang=FR?'fr':'en';
 
 var T={
   hs1: FR?'Collectez des tokens PSR chaque jour.':'Collect $PSR tokens every day.',
