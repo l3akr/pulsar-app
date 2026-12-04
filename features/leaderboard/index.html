@@ -4,14 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leaderboard — Top 50 Pulsar Users | Pulsar: Space Rewards</title>
-<meta name="description" content="See where you rank among the top 50 Pulsar: Space Rewards users, by balance, referrals and total PSR earned. Updated at the end of each session.">
+<meta name="description" content="See where you rank among the top 50 Pulsar: Space Rewards users, by balance, referrals and total PSR earned. Updated after each session.">
 <meta name="keywords" content="Pulsar leaderboard, top PSR holders, crypto app ranking, PSR rankings, mobile crypto app, Solana app, pulsar space rewards leaderboard">
 <link rel="canonical" href="https://pulsarminer.space/features/leaderboard/">
-<link rel="icon" type="image/png" href="/pulsar-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pulsar: Space Rewards">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Leaderboard — Top 50 Pulsar Users | Pulsar: Space Rewards">
-<meta property="og:description" content="Track the top 50 Pulsar users by balance, referrals and total earned. See where you rank.">
+<meta property="og:description" content="See where you rank among the top 50 Pulsar: Space Rewards users, by balance, referrals and total PSR earned. Updated after each session.">
+<meta property="og:image" content="https://pulsarminer.space/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulsar: Space Rewards logo on a nebula background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leaderboard — Top 50 Pulsar Users | Pulsar: Space Rewards">
+<meta name="twitter:description" content="See where you rank among the top 50 Pulsar: Space Rewards users, by balance, referrals and total PSR earned. Updated after each session.">
+<meta name="twitter:image" content="https://pulsarminer.space/og-image.png">
+<link rel="icon" type="image/png" href="/pulsar-logo.png">
 <meta property="og:url" content="https://pulsarminer.space/features/leaderboard/">
-<meta property="og:image" content="https://pulsarminer.space/pulsar-logo.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,6 +32,7 @@
   "isPartOf": { "@type": "WebSite", "url": "https://pulsarminer.space" }
 }
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pulsar: Space Rewards","item":"https://pulsarminer.space/"},{"@type":"ListItem","position":2,"name":"Leaderboard","item":"https://pulsarminer.space/features/leaderboard/"}]}</script>
 <style>
   :root {
     --void:#09090f;--surface:#12121e;--border:#1e1e32;
@@ -467,7 +478,7 @@ document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
 
 <script>
 var langs=(navigator.languages||[navigator.language||'en']);
-const FR=langs.some(function(l){return l.toLowerCase().indexOf('fr')===0;});
+const FR=langs.some(function(l){return l.toLowerCase().indexOf('fr')===0;});document.documentElement.lang=FR?'fr':'en';
 
 const T = {
   heroTag: FR ? "Classement" : "Leaderboard",
